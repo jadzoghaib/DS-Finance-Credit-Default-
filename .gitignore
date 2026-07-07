@@ -1,0 +1,15 @@
+# environments & caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.claude/
+
+# local archive of superseded iterations & experiment scratch (not for the public repo)
+_archive/
+_experiments/probs.npz
+_experiments/run.log
+
+# OS noise
+Thumbs.db
+.DS_Store

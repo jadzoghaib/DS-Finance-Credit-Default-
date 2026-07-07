@@ -1,0 +1,37 @@
+[
+  {"type": "cover", "title": "Credit Decisioning under a Leakage Trap", "subtitle": "ESADE DSF 2026 — Personal-loan approval on an out-of-time test set", "meta": ["Jad Zoghaib", "July 2026"], "wordmark": "ESADE DSF 2026"},
+  {"type": "exec_summary", "title": "Honest 86% beats a rigged 99% — four findings frame the project", "eyebrow": "Executive summary", "messages": [
+    {"label": "The trap", "text": "internal_code reproduces the target at ~99% with a single threshold — a post-decision leakage variable planted in the data. Excluded; the exclusion IS the assignment's key judgment."},
+    {"label": "The honest ceiling", "text": "Without leakage, out-of-fold accuracy tops out at 0.860 (GBM stack) — features carry the signal; model class adds the last ~1.5 points over boosted baselines."},
+    {"label": "Temporal design", "text": "Test set is entirely May-2026: training rows are exponentially down-weighted by age (13-month half-life) — the largest single out-of-time improvement."},
+    {"label": "Fair lending", "text": "religion and race excluded on principle; monotonic scorecard constraints enforce regulatory-grade behavior (income up => approval odds up, never down)."}
+  ], "source": "Source: esade_dsf26_credit_decision_final.ipynb"},
+  {"type": "numbered_rows", "title": "Two legacy systems left five seams in the data — all repaired", "eyebrow": "Data forensics", "rows": [
+    {"label": "Income units", "body": "Rows from the Mon-YYYY source store income in thousands (100% overlap with date format) — rescaled x1000 before any ratio features."},
+    {"label": "prev_default encodings", "body": "Four encodings (0 / no / 1 / yes) plus 12k missing — normalized to binary; missing behaves identically to 'no default'."},
+    {"label": "Duplicate risk indicators", "body": "risk_indicator_1 = risk_indicator_2 in every row where both exist (1,007/1,007) — coalesced into one feature."},
+    {"label": "Two date formats", "body": "Mon-YYYY vs ISO marks the source system — parsed jointly; the format itself becomes the legacy_source feature."},
+    {"label": "Recoverable age", "body": "age missing at random but derivable from birth_year — imputed as application year minus birth year, with a missingness flag."}
+  ], "source": "Source: notebook section 3 — data-quality issues"},
+  {"type": "callout", "title": "The leakage audit is the project's core judgment", "eyebrow": "Variable appropriateness", "big": "≈99%", "label": "accuracy from a single threshold on internal_code alone", "context": "No genuine origination-time variable can do this. It is a post-decision processing code — target leakage by construction. Excluded, along with external_pd_score (100% missing in test) and religion/race (protected).", "attribution": "Out-of-fold measurement, notebook section 4", "source": "Source: leakage audit"},
+  {"type": "process_flow", "title": "One CV protocol carries the pipeline end to end", "eyebrow": "Method", "steps": [
+    {"label": "Forensics", "description": "5 legacy-system repairs"},
+    {"label": "Leakage audit", "description": "3 exclusions incl. the trap"},
+    {"label": "36 features", "description": "z-fused bureau scores, opinion sentiment, OOF target encoding", "highlight": true},
+    {"label": "Tuning", "description": "Optuna, guarded spaces, 3-fold"},
+    {"label": "Ensemble", "description": "6 models, 3 seeds x 5 folds, LR meta-stack"},
+    {"label": "Threshold", "description": "OOF-tuned cut, base-rate calibrated"}
+  ], "source": "Source: notebook sections 3–8"},
+  {"type": "dashboard", "title": "The stack wins by two tenths of a point — features do the real work", "eyebrow": "Results", "kpis": [
+    {"label": "Best OOF accuracy (GBM Stack)", "value": "0.8598", "delta": "+0.06 vs linear baseline", "up": true},
+    {"label": "Training applications", "value": "25,000", "delta": "5,000 test (May-2026)", "up": true},
+    {"label": "Engineered features", "value": "36", "delta": "from 24 raw columns", "up": true},
+    {"label": "Fits behind the number", "value": "45", "delta": "3 seeds x 5 folds x 3 GBMs", "up": true}
+  ], "chart_left": {"title": "OOF accuracy by model", "kind": "bar", "labels": ["LR", "ET", "RF", "XGB", "LGB", "CAT", "Stack"], "series": [{"values": [0.799, 0.843, 0.846, 0.856, 0.857, 0.859, 0.86], "highlight": [6]}]},
+  "chart_right": {"title": "The leakage delta", "kind": "bar", "labels": ["honest model", "with internal_code"], "series": [{"values": [0.86, 0.99], "highlight": [1]}]}, "source": "Source: notebook section 7 comparison table"},
+  {"type": "two_column", "title": "Out-of-time vetting kept two ideas and killed three", "eyebrow": "Feature selection discipline", "columns": [
+    {"header": "Included — improved genuine out-of-time accuracy", "items": ["Recency sample-weighting (half-life 13 months) — largest single OOT gain", "Monotonic GBM constraints — regulatory scorecard behavior, +0.001 OOF / +0.0003 OOT"]},
+    {"header": "Rejected — helped in-fold, failed out-of-time", "items": ["Income relative to job-category peers (−0.0014 OOT)", "Cross-feature target encoding (−0.0010 OOT)", "Extra interaction features (noise, ~0)"]}
+  ], "source": "Source: rolling out-of-time harness, notebook section 1"},
+  {"type": "closing", "title": "Thank you", "tagline": "Honest accuracy is the deliverable", "meta": ["ESADE DSF 2026 — Credit Decision", "Full pipeline: notebooks/esade_dsf26_credit_decision_final.ipynb"]}
+]

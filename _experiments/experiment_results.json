@@ -1,0 +1,75 @@
+{
+  "results": {
+    "LightGBM": 0.85748,
+    "XGBoost": 0.85704,
+    "CatBoost": 0.85924,
+    "Random Forest": 0.84656,
+    "Extra Trees": 0.84328,
+    "Logistic Regression": 0.79912,
+    "GBM Average": 0.85952,
+    "GBM Stack": 0.85956,
+    "Diverse Stack": 0.85956,
+    "GBM Stack (weighted meta)": 0.8596,
+    "Diverse Stack (weighted meta)": 0.8596,
+    "GBM Rank Average": 0.85908,
+    "Hill-climb (GBM)": 0.8596,
+    "Hill-climb (all)": 0.8596
+  },
+  "baseline_GBM_Stack": 0.85956,
+  "best": "Hill-climb (all)",
+  "best_acc": 0.8596,
+  "delta_vs_baseline": 4.0000000000040004e-05,
+  "thr": 0.5249999999999999,
+  "hillclimb_weights_gbm": {
+    "LightGBM": 0.3,
+    "XGBoost": 0.233,
+    "CatBoost": 0.467
+  },
+  "hillclimb_weights_all": {
+    "LightGBM": 0.3,
+    "XGBoost": 0.233,
+    "CatBoost": 0.467,
+    "Random Forest": 0.0,
+    "Extra Trees": 0.0,
+    "Logistic Regression": 0.0
+  },
+  "tuned": {
+    "lgb": {
+      "auc": 0.9363710291730012,
+      "params": {
+        "learning_rate": 0.03763669558766288,
+        "num_leaves": 148,
+        "max_depth": 5,
+        "min_child_samples": 56,
+        "subsample": 0.836965827544817,
+        "colsample_bytree": 0.5232252063599989,
+        "reg_alpha": 0.26926469100861794,
+        "reg_lambda": 0.004809461967501573
+      }
+    },
+    "xgb": {
+      "auc": 0.9354538579006428,
+      "params": {
+        "learning_rate": 0.04267586982323341,
+        "max_depth": 5,
+        "min_child_weight": 10,
+        "subsample": 0.9100531293444458,
+        "colsample_bytree": 0.9697494707820946,
+        "reg_alpha": 3.7958531426706403,
+        "reg_lambda": 0.24637685958997463,
+        "gamma": 2.570307853015558
+      }
+    },
+    "cat": {
+      "auc": 0.9375905442523736,
+      "params": {
+        "learning_rate": 0.03361441955478077,
+        "depth": 8,
+        "l2_leaf_reg": 12.057126287443763,
+        "random_strength": 0.24810409748678125,
+        "bagging_temperature": 0.15601864044243652
+      }
+    }
+  },
+  "runtime_min": 43.0
+}
